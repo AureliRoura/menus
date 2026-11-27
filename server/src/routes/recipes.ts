@@ -22,7 +22,7 @@ recipesRouter.get('/recipes', basicAuthMiddleware, async (req: Request, res: Res
 recipesRouter.get('/recipes/byname/:nom', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const nom = req.params.nom;
+        const nom = req.params.nom as string;
         const recipe = await db.getRecipeByName(nom);
         if (recipe === null) {
             res.status(404).json({ error: 'recipe no trobat.' });
@@ -38,7 +38,7 @@ recipesRouter.get('/recipes/byname/:nom', basicAuthMiddleware, async (req: Reque
 recipesRouter.get('/recipes/byid/:_id', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
         const recipe = await db.getRecipeById(_id);
         if (recipe === null) {
             res.status(404).json({ error: 'recipe no trobat.' });
@@ -78,7 +78,7 @@ recipesRouter.post('/recipes', basicAuthMiddleware, express.json(), async (req: 
 recipesRouter.put('/recipes/:_id', basicAuthMiddleware, express.json(), async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
         var recipeObj = new Recipe(req.body)
         recipeObj.update({ _id: _id })
 
@@ -99,7 +99,7 @@ recipesRouter.put('/recipes/:_id', basicAuthMiddleware, express.json(), async (r
 recipesRouter.delete('/recipes/:_id', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
 
         // Comprova que l'recipe existeixi
         const recipe = await db.getRecipeById(_id);
@@ -142,7 +142,7 @@ recipesRouter.get('/recipes/rename', basicAuthMiddleware, async (req: Request, r
 recipesRouter.get('/recipes/ingredient/:_id', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
 
         // Comprova que el parametre existeixi
 
@@ -165,7 +165,7 @@ recipesRouter.get('/recipes/ingredient/:_id', basicAuthMiddleware, async (req: R
 recipesRouter.get('/recipes/:recipeId/notes', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const recipeId = req.params.recipeId;
+        const recipeId = req.params.recipeId as string;
         const notes = await db.getNoteByRecipeId(recipeId);
         res.json(notes);
     } catch (error) {
@@ -179,7 +179,7 @@ recipesRouter.post('/recipes/:recipeId/notes', basicAuthMiddleware, express.json
     try {
         const db = (req.app.locals.db as BaseDatabase);
         const note = req.body;
-        note.recipeId = new ObjectId(req.params.recipeId);
+        note.recipeId = new ObjectId(req.params.recipeId as string);
         const newNote = await db.createNote(note);
         res.status(201).json(newNote);
     } catch (error) {
@@ -192,7 +192,7 @@ recipesRouter.post('/recipes/:recipeId/notes', basicAuthMiddleware, express.json
 recipesRouter.put('/recipes/:recipeId/notes/:noteId', basicAuthMiddleware, express.json(), async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const noteId = req.params.noteId;
+        const noteId = req.params.noteId as string;
         const updatedNote = req.body;
         await db.updateNote(noteId, updatedNote);
         res.json({ success: true });
@@ -206,7 +206,7 @@ recipesRouter.put('/recipes/:recipeId/notes/:noteId', basicAuthMiddleware, expre
 recipesRouter.delete('/recipes/:recipeId/notes/:noteId', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const noteId = req.params.noteId;
+        const noteId = req.params.noteId as string;
         await db.deleteNote(noteId);
         res.status(204).json({ success: true });
     } catch (error) {
@@ -216,7 +216,7 @@ recipesRouter.delete('/recipes/:recipeId/notes/:noteId', basicAuthMiddleware, as
 });
 
 recipesRouter.get('/recipes/countnotes/:recipeId', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
-    const recipeId = req.params.recipeId;
+    const recipeId = req.params.recipeId as string;
     if (!recipeId || recipeId === '' || recipeId === 'undefined') {
         res.status(400).json({ error: 'Missing recipeId.' });
         return;

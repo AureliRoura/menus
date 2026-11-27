@@ -56,7 +56,7 @@ async function streamToString(stream: GridFSBucketReadStream): Promise<string> {
 imagesRouter.get('/image/:id', basicAuthMiddleware, async (req: Request, res: Response) => {
   try {
     const db = (req.app.locals.db as BaseDatabase);
-    const id = req.params.id;
+    const id = req.params.id as string;
     const imageStream = await db.getImage(id); // Assuming getImage returns a GridFSBucketReadStream
 
     if (imageStream) {
@@ -77,7 +77,7 @@ imagesRouter.get('/image/:id', basicAuthMiddleware, async (req: Request, res: Re
 imagesRouter.delete('/image/:id', basicAuthMiddleware, async (req: Request, res: Response) => {
   try {
     const db = (req.app.locals.db as BaseDatabase);
-    const id = req.params.id;
+    const id = req.params.id as string;
     await db.deleteImage(id);
     res.status(204).json({ message: 'Imatge eliminada correctament.' });
   } catch (error) {

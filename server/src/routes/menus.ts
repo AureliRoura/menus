@@ -21,7 +21,7 @@ menusRouter.get('/menus', basicAuthMiddleware, async (req: Request, res: Respons
 menusRouter.get('/menus/byname/:nom', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const nom = req.params.nom;
+        const nom = req.params.nom as string;
         const menu = await db.getMenuByName(nom);
         if (menu === null) {
             res.status(404).json({ error: 'menu no trobat.' });
@@ -37,7 +37,7 @@ menusRouter.get('/menus/byname/:nom', basicAuthMiddleware, async (req: Request, 
 menusRouter.get('/menus/byid/:_id', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
         const menu = await db.getMenuById(_id);
         if (menu === null) {
             res.status(404).json({ error: 'menu no trobat.' });
@@ -78,7 +78,7 @@ menusRouter.post('/menus', basicAuthMiddleware, express.json(), async (req: Requ
 menusRouter.put('/menus/:_id', basicAuthMiddleware, express.json(), async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
         const { name, items } = req.body;
 
         if (!name || !items) {
@@ -98,7 +98,7 @@ menusRouter.put('/menus/:_id', basicAuthMiddleware, express.json(), async (req: 
 menusRouter.delete('/menus/:_id', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
 
         const menu = await db.getMenuById(_id);
         if (!menu) {
@@ -117,7 +117,7 @@ menusRouter.delete('/menus/:_id', basicAuthMiddleware, async (req: Request, res:
 menusRouter.get('/menus/withrecipes/:_id', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
 
         const menus = await db.getMenuWithRecipes(_id);
         if (menus === null) {
@@ -134,7 +134,7 @@ menusRouter.get('/menus/withrecipes/:_id', basicAuthMiddleware, async (req: Requ
 menusRouter.put('/menus/simplerecipes/:_id', basicAuthMiddleware, express.json(), async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
         const { menuToUpdate } = req.body;
 
         const menu = await db.getMenuById(_id);
@@ -154,8 +154,8 @@ menusRouter.put('/menus/simplerecipes/:_id', basicAuthMiddleware, express.json()
 menusRouter.put('/menus/day/:_id/:day', basicAuthMiddleware, express.json(), async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
-        const day = req.params.day;
+        const _id = req.params._id as string;
+        const day = req.params.day as string;
         const recipesDay = req.body;
 
         const newMenu = await db.updateMenuDay(_id, day, recipesDay);

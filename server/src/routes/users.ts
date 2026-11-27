@@ -35,7 +35,7 @@ usersRouter.get('/users', basicAuthMiddleware, async (req: Request, res: Respons
 usersRouter.get('/users/:nom', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const nom = req.params.nom;
+        const nom = req.params.nom as string;
         const usuari = await db.getUserByName(nom);
         if (usuari === null) {
             res.status(404).json({ error: 'Usuari no trobat.' });
@@ -79,7 +79,7 @@ usersRouter.post('/users', express.json(), async (req: Request, res: Response): 
 usersRouter.put('/users/:nom', basicAuthMiddleware, express.json(), async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const nom = req.params.nom;
+        const nom = req.params.nom as string;
         const { email, password } = req.body;
 
         // Validacions senzilles
@@ -108,7 +108,7 @@ usersRouter.put('/users/:nom', basicAuthMiddleware, express.json(), async (req: 
 usersRouter.delete('/users/:nom', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const nom = req.params.nom;
+        const nom = req.params.nom as string;
 
         // Comprova que l'usuari existeixi
         const usuari = await db.getUserByName(nom);
@@ -172,7 +172,7 @@ usersRouter.post('/users/verify', basicAuthMiddleware, express.json(), async (re
 usersRouter.get('/users/mfa/:username', async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const username = req.params.username;
+        const username = req.params.username as string;
         if (!username) {
             res.status(400).json({ error: 'Falta el nom d\'usuari.' });
             return;

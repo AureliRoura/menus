@@ -23,7 +23,7 @@ ingredientRouter.get('/ingredients', basicAuthMiddleware, async (req: Request, r
 ingredientRouter.get('/ingredients/byname/:nom', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const nom = req.params.nom;
+        const nom = req.params.nom as string;
         const ingredient = await db.getIngredientByName(nom);
         if (ingredient === null) {
             res.status(404).json({ error: 'ingredient no trobat.' });
@@ -39,7 +39,7 @@ ingredientRouter.get('/ingredients/byname/:nom', basicAuthMiddleware, async (req
 ingredientRouter.get('/ingredients/:id', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const id = req.params.id;
+        const id = req.params.id as string;
         const ingredient = await db.getIngredientById(id);
         if (ingredient === null) {
             res.status(404).json({ error: 'ingredient no trobat.' });
@@ -85,7 +85,7 @@ ingredientRouter.post('/ingredients', express.json(), async (req: Request, res: 
 ingredientRouter.put('/ingredients/:_id', basicAuthMiddleware, express.json(), async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
         var ingredientObj = new Ingredient(req.body);
 
         // Comprova que l'ingredient existeixi
@@ -108,7 +108,7 @@ ingredientRouter.put('/ingredients/:_id', basicAuthMiddleware, express.json(), a
 ingredientRouter.delete('/ingredients/:_id', basicAuthMiddleware, async (req: Request, res: Response): Promise<void> => {
     try {
         const db = (req.app.locals.db as BaseDatabase);
-        const _id = req.params._id;
+        const _id = req.params._id as string;
 
         // Comprova que l'ingredient existeixi
         const ingredient = await db.getIngredientById(_id);
