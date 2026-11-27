@@ -1,28 +1,32 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-//import { useStore } from 'vuex';
 import arrxios from '@/modules/arrxios.js';
 import { addMessage } from './arrMessage';
 import { useUserStore } from '@/stores/userStore';
 import { loadAllData } from './loadData.js';
 
-
 export default function ControlLogin() {
   const username = ref('');
   const password = ref('');
-  //  const store = useStore();
   const router = useRouter();
-  const userStore = useUserStore();
+  
+  let userStore = null;
+
+  const initializeStore = () => {
+    if (!userStore) {
+      userStore = useUserStore();
+    }
+  };
 
   const login = () => {
+    initializeStore();
+    
     if (username.value && password.value) {
-      // if fail, show error message
       arrxios.post('/api/logon', {
         nom: username.value,
         password: password.value
       })
         .then(response => {
-          // if success, redirect to home page
           if (response.status == 200) {
             userStore.setLoggedIn(false);
             userStore.setAccount(username.value);
@@ -53,7 +57,6 @@ export default function ControlLogin() {
           }
         })
         .catch(error => {
-          // if fail, show error message
           if (error.response.status == 404) {
             addMessage('User not found', 'error');
           } else if (error.response.status == 401) {
@@ -69,6 +72,7 @@ export default function ControlLogin() {
   };
 
   const logout = () => {
+    initializeStore();
     userStore.setAccount('');
     userStore.setAuthentication('');
     userStore.setLoggedIn(false);

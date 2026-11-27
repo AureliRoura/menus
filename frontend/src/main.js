@@ -9,10 +9,12 @@ import router from './router'
 
 const app = createApp(App)
 const pinia = createPinia()
+
+// Register plugins first (vuetify)
+registerPlugins(app)
+// Then use pinia and router
 app.use(pinia)
 console.log('Pinia Initialized')
-//app.use(createPinia())
-registerPlugins(app)
 app.use(router)
 
 app.mount('#app')

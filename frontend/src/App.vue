@@ -18,31 +18,30 @@ import { loadAllData } from './modules/loadData.js';
 console.log(import.meta.env.VITE_APP_TITLE);
 provide('confirmMessage', confirmMessage);
 
-const userStore = useUserStore();
+onMounted(() => {
+  const userStore = useUserStore();
 
-if (localStorage.getItem('MenuAccount') && localStorage.getItem('MenuAuthentication')) {
-  userStore.setAccount(localStorage.getItem('MenuAccount'));
-  userStore.setAuthentication(localStorage.getItem('MenuAuthentication'));
-  arrxios.get('/api/checksession')
-    .then((response) => {
-      if (response.status == 200) {
-        userStore.setLoggedIn(true);
-        console.log ('userStore.account', userStore.account);
-        console.log('userStore.loggedIn', userStore.loggedIn);
-        loadAllData();
-        console.log('data loaded');
-      } else {
+  if (localStorage.getItem('MenuAccount') && localStorage.getItem('MenuAuthentication')) {
+    userStore.setAccount(localStorage.getItem('MenuAccount'));
+    userStore.setAuthentication(localStorage.getItem('MenuAuthentication'));
+    arrxios.get('/api/checksession')
+      .then((response) => {
+        if (response.status == 200) {
+          userStore.setLoggedIn(true);
+          console.log ('userStore.account', userStore.account);
+          console.log('userStore.loggedIn', userStore.loggedIn);
+          loadAllData();
+          console.log('data loaded');
+        } else {
+          const instaceofControlLogin = new ControlLogin();
+          instaceofControlLogin.logout();
+        }
+      })
+      .catch((error) => {
         const instaceofControlLogin = new ControlLogin();
         instaceofControlLogin.logout();
-      }
-    })
-    .catch((error) => {
-      const instaceofControlLogin = new ControlLogin();
-      instaceofControlLogin.logout();
-    });
-}
-
- onMounted(() => {
-  document});
+      });
+  }
+});
    
 </script>
