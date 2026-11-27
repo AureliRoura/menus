@@ -4,18 +4,18 @@
       <v-card class="fill-height">
         <v-card-title class="bg-blue">
           <v-btn icon class="float-right mr-3" v-bind="login">
-            <v-icon v-if="loggedIn" color="green">mdi-account-check</v-icon>
+            <v-icon v-if="state.loggedIn" color="green">mdi-account-check</v-icon>
             <v-icon v-else>mdi-account </v-icon>
           </v-btn>
           <v-spacer></v-spacer>
-          <span class="float-right mr-3 mt-2">{{ account }} </span>
+          <span class="float-right mr-3 mt-2">{{ state.account }} </span>
           <v-menu>
             <template v-slot:activator="{ props }">
               <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn>
             </template>
             <v-list>
               <div v-for="(item, i) in items" :key="i" @click="selectItem(i)">
-                <router-link :to="item.link" v-if="(!('loggedIn' in item) || item.loggedIn === loggedIn) && (!item.admin || account === 'admin')" >
+                <router-link :to="item.link" v-if="(!('loggedIn' in item) || item.loggedIn === state.loggedIn) && (!item.admin || state.account === 'admin')" >
                   <v-list-item :active="item.selected">
                     <v-list-item-title>{{ item.title }}</v-list-item-title>
                   </v-list-item>
@@ -35,13 +35,16 @@
 
 <script setup>
 
-import { ref, computed, onMounted } from 'vue'
+import { ref, reactive, onMounted, watch } from 'vue'
 import { useUserStore } from '@/stores/userStore';
+
+const state = reactive({
+  loggedIn: false,
+  account: ''
+});
 
 let userStore = null;
 let items = ref([]);
-const loggedIn = computed(() => userStore ? userStore.loggedIn : false);
-const account = computed(() => userStore ? userStore.account : '');
 
 const login = {
   to: '/logout',
@@ -50,6 +53,26 @@ const login = {
 
 onMounted(() => {
   userStore = useUserStore();
+  
+  // Update state with store values
+  state.loggedIn = userStore.loggedIn;
+  state.account = userStore.account;
+  
+  // Watch for changes in store
+  watch(
+    () => userStore.loggedIn,
+    (newVal) => {
+      state.loggedIn = newVal;
+    }
+  );
+  
+  watch(
+    () => userStore.account,
+    (newVal) => {
+      state.account = newVal;
+    }
+  );
+  
   items.value = [
     { title: 'Home', link: '/', selected: false },
     { title: 'Menús', link: '/menuweeklist', selected: false, loggedIn: true },
